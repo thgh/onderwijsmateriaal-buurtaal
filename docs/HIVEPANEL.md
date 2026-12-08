@@ -11,7 +11,7 @@ onderwijsmateriaal-buurtaal runs on **qa.thomasg.be** (Docker Swarm + Hivepanel 
 | **App service** | `taal` |
 | **Database** | `taal-postgres` (`thgh/postgres:18-alpine`, volume `taal-pg` → `/var/lib/postgresql`) |
 | **Uploads volume** | `taal-uploads` → `/app/uploads` |
-| **Env file (server)** | `/var/lib/taal/qa.env` |
+| **Env file (server)** | `/var/lib/taal/qa.env` (must include `HOSTNAME=0.0.0.0` — Next binds to `HOSTNAME`) |
 | **Mail** | Mailpit on `mailpit:1025` (UI: https://mailpit.qa.thomasg.be) — replace with real SMTP when ready |
 
 Stack: **Payload 3.94** + **Postgres**.

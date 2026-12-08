@@ -75,10 +75,16 @@ if [ ! -s "$ENV_FILE" ]; then
   exit 1
 fi
 
-env_add_args=()
+# Next.js binds to process.env.HOSTNAME; Swarm sets that to the task id, so
+# the server only listens on the overlay IP and mesh routing fails. Force all-interfaces.
+if ! grep -q '^HOSTNAME=0.0.0.0$' "$ENV_FILE"; then
+  printf 'HOSTNAME=0.0.0.0\n' >> "$ENV_FILE"
+fi
+
+env_add_args=(--env-add 'HOSTNAME=0.0.0.0')
 while IFS= read -r line || [ -n "$line" ]; do
   case "$line" in
-    ''|\#*) continue ;;
+    ''|\#*|HOSTNAME=*) continue ;;
   esac
   env_add_args+=(--env-add "$line")
 done < "$ENV_FILE"

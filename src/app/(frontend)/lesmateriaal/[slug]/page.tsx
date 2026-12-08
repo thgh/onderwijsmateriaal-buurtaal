@@ -530,13 +530,12 @@ export default async function CourseMaterialPage({
                     if (!att || typeof att !== 'object' || !att.url) return null
                     const filename = att.filename as string | undefined
                     return (
-                      <div key={att.id} className="flex justify-center">
+                      <div key={att.id} className="flex justify-center min-w-0">
                         <a
                           href={att.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="relative w-full cursor-pointer"
-                          style={{ maxWidth: '100vw', maxHeight: '100vh' }}
+                          className="relative w-full max-w-full cursor-pointer"
                         >
                           <Image
                             src={att.url}
@@ -544,8 +543,7 @@ export default async function CourseMaterialPage({
                             width={0}
                             height={0}
                             sizes="100vw"
-                            className="w-full h-auto max-h-[100vh] object-contain"
-                            style={{ maxWidth: '100vw', height: 'auto' }}
+                            className="w-full h-auto max-h-[100vh] max-w-full object-contain"
                           />
                         </a>
                       </div>

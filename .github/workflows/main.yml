@@ -26,12 +26,16 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
+          if [ -z "${QA_SSH_KEY:-}" ]; then
+            echo 'Missing repo secret QA_SSH_KEY (private key that can SSH to root@157.90.232.249).' >&2
+            exit 1
+          fi
           mkdir -p ~/.ssh
           printf '%s\n' "$QA_SSH_KEY" > ~/.ssh/qa
           chmod 600 ~/.ssh/qa
           printf '%s\n' '157.90.232.249 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILCGt5DmHcI38IFFBBFGZz2+SFt55Er0IAbkR5khfVA+' > ~/.ssh/known_hosts
           ssh_qa() {
-            ssh -i ~/.ssh/qa -o IdentitiesOnly=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" root@157.90.232.249 "$@"
+            ssh -i ~/.ssh/qa -o IdentitiesOnly=yes -o BatchMode=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" root@157.90.232.249 "$@"
           }
           tar -czf - \
             --exclude .git \

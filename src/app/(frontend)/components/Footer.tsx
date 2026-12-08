@@ -18,20 +18,20 @@ export function Footer({ locale: localeProp }: FooterProps) {
     <div className="mt-8 pt-6 border-t border-gray-200 text-gray-700">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* Logos: mobile only (on desktop they're in the header) */}
-        <div className="mb-4 flex items-center gap-6 my-8">
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 my-8 min-w-0">
           <a
             href="https://deutschland-nederland.eu/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center"
+            className="flex items-center min-w-0 shrink"
           >
             <img
               src="/assets/Euregionale Doorlopende Leerlijn.png"
               alt="Interreg VI Deutschland-Nederland - Euregionale Doorlopende Leerlijn"
-              className="h-[150px] w-auto object-contain mix-blend-multiply"
+              className="h-auto max-h-[150px] w-full max-w-full object-contain mix-blend-multiply"
             />
           </a>
-          <div className="text-sm basis-0 grow">{dict.fundingText}</div>
+          <div className="text-sm basis-0 grow min-w-0">{dict.fundingText}</div>
         </div>
         {/* Funding partner logos (MWIKE NRW, MB Niedersachsen, Provincies Overijssel & Gelderland) */}
         <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 py-6">
@@ -39,48 +39,48 @@ export function Footer({ locale: localeProp }: FooterProps) {
             href="https://www.wirtschaft.nrw/ministerium"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center"
+            className="flex items-center max-w-full"
           >
             <img
               src="/assets/logo-mwike-nrw.png"
               alt="MWIKE NRW"
-              className="h-32 w-auto object-contain"
+              className="h-24 sm:h-32 w-auto max-w-full object-contain"
             />
           </a>
           <a
             href="https://www.stk.niedersachsen.de/startseite/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center"
+            className="flex items-center max-w-full"
           >
             <img
               src="/assets/logo-mb-niedersachsen.png"
               alt="MB Niedersachsen"
-              className="h-32 w-auto object-contain"
+              className="h-24 sm:h-32 w-auto max-w-full object-contain"
             />
           </a>
           <a
             href="https://www.overijssel.nl/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center"
+            className="flex items-center max-w-full"
           >
             <img
               src="/assets/logo-provincie-overijssel.png"
               alt="Provincie Overijssel"
-              className="h-32 w-auto object-contain"
+              className="h-24 sm:h-32 w-auto max-w-full object-contain"
             />
           </a>
           <a
             href="https://www.gelderland.nl/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center"
+            className="flex items-center max-w-full"
           >
             <img
               src="/assets/logo-provincie-gelderland.png"
               alt="Provincie Gelderland"
-              className="h-32 w-auto object-contain"
+              className="h-24 sm:h-32 w-auto max-w-full object-contain"
             />
           </a>
         </div>
@@ -97,7 +97,7 @@ export function Footer({ locale: localeProp }: FooterProps) {
         <div className="text-sm mb-4">{renderTextWithEmailLinks(dict.contactText)}</div>
         <div className="text-xs mb-4">{dict.disclaimerText}</div>
       </div>
-      <div className="mt-8 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3 text-center text-sm">
+      <div className="mt-8 px-4 sm:px-6 lg:px-8 py-3 text-center text-sm">
         Webapplicatie door{' '}
         <a
           href="https://thomasg.be/?utm_source=buurtaal"
