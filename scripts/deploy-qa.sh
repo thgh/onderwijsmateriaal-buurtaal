@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy production to Hivepanel on qa.thomasg.be (buurtaal.thomasg.be + public domains).
+# Manual deploy fallback. Prefer: git push origin main (GitHub Actions).
 # See docs/HIVEPANEL.md.
 set -euo pipefail
 

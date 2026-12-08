@@ -14,6 +14,7 @@ import { MaterialTypes } from './collections/MaterialTypes'
 import { SchoolTypes } from './collections/SchoolTypes'
 import { Topics } from './collections/Topics'
 import { Users } from './collections/Users'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -51,7 +52,9 @@ export default buildConfig({
     },
     // Keep Mongo ObjectId strings when importing via Local API
     allowIDOnCreate: true,
-    // Bootstrap / one-off migrate containers may set PAYLOAD_DATABASE_PUSH=true
+    // Long-running Swarm containers: apply pending migrations on boot
+    prodMigrations: migrations,
+    // Local/bootstrap only — never push in production
     push: process.env.PAYLOAD_DATABASE_PUSH === 'true',
   }),
   sharp,

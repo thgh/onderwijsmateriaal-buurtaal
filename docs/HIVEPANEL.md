@@ -18,13 +18,9 @@ Stack: **Payload 3.94** + **Postgres**.
 
 ## Redeploy
 
-From the repo root:
+**Preferred:** push to `main` (or `dev`). GitHub Actions SSH-deploys via `scripts/hive-roll.sh`. Requires repo secret `QA_SSH_KEY`.
 
-```bash
-./scripts/deploy-qa.sh
-```
-
-Or push to `main` / `dev` (GitHub Actions SSH-deploys via `scripts/hive-roll.sh`). Requires repo secret `QA_SSH_KEY`.
+Manual fallback from the repo root: `./scripts/deploy-qa.sh`
 
 ## Required labels
 
@@ -33,6 +29,18 @@ Or push to `main` / `dev` (GitHub Actions SSH-deploys via `scripts/hive-roll.sh`
 | `hive.hostnames` | `buurtaal.thomasg.be` + public NL/DE hosts (comma-separated) |
 | `caddy` | same hosts (newline-separated) |
 | `caddy.reverse_proxy` | `{{upstreams}}` |
+
+## Schema migrations
+
+Production uses Payload **`prodMigrations`** (run on container boot). Migration files live in `src/migrations/` and are exported from `src/migrations/index.ts`.
+
+Workflow:
+
+1. Locally: develop with Drizzle push (`PAYLOAD_DATABASE_PUSH=true` or default local push).
+2. When ready: `pnpm payload migrate:create <name>`, review SQL, commit.
+3. Deploy: the Swarm service applies pending migrations before Payload finishes init.
+
+Do not mix push and migrations on the same database. The initial `20261208_105500_baseline` migration is a no-op checkpoint for the schema that already existed after the Mongo → Postgres import.
 
 ## Mongo → Postgres import (completed)
 
