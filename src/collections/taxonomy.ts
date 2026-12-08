@@ -2,6 +2,7 @@ import { CourseMaterial } from '@/payload-types'
 import { CollectionConfig } from 'payload'
 import { hiddenTitle, localizedTitle } from './field'
 import { beforeChangeSlug } from './formatSlug'
+import { textId } from './textId'
 
 const base: Omit<CollectionConfig, 'slug'> = {
   admin: {
@@ -16,6 +17,7 @@ const base: Omit<CollectionConfig, 'slug'> = {
     read: () => true,
   },
   fields: [
+    textId,
     hiddenTitle,
     localizedTitle,
     {

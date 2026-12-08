@@ -1,11 +1,10 @@
 // storage-adapter-import-placeholder
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
-import { mongooseAdapter } from '@payloadcms/db-mongodb'
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { payloadCloudPlugin } from '@payloadcms/payload-cloud'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
-import nodemailer from 'nodemailer'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 import { Competences } from './collections/Competences'
@@ -46,15 +45,24 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: mongooseAdapter({
-    url: process.env.DATABASE_URI || '',
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URI || '',
+    },
+    // Keep Mongo ObjectId strings when importing via Local API
+    allowIDOnCreate: true,
+    // Bootstrap / one-off migrate containers may set PAYLOAD_DATABASE_PUSH=true
+    push: process.env.PAYLOAD_DATABASE_PUSH === 'true',
   }),
   sharp,
   email: process.env.MAIL_SMTP
     ? nodemailerAdapter({
         defaultFromAddress: process.env.MAIL_FROM_ADDRESS || 'onderwijsmateriaal-buurtaal@thomasg.be',
         defaultFromName: process.env.MAIL_FROM_NAME || 'Onderwijsmateriaal Buurtaal',
-        transport: nodemailer.createTransport(process.env.MAIL_SMTP),
+        // Connection URL (smtp://…); avoids nodemailer Transporter type drift vs Payload
+        transportOptions: {
+          url: process.env.MAIL_SMTP,
+        },
       })
     : undefined,
   plugins: [

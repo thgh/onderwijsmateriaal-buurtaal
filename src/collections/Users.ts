@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { textId } from './textId'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -8,6 +9,7 @@ export const Users: CollectionConfig = {
   },
   auth: true,
   fields: [
+    textId,
     {
       label: 'Naam',
       name: 'name',

@@ -1,5 +1,6 @@
 import { join } from 'path'
 import { CollectionConfig } from 'payload'
+import { textId } from './textId'
 
 export const CourseMaterialAttachments: CollectionConfig = {
   slug: 'course-material-attachments',
@@ -16,6 +17,7 @@ export const CourseMaterialAttachments: CollectionConfig = {
     staticDir: join(process.cwd(), 'uploads', 'course-material-attachments'),
   },
   fields: [
+    textId,
     {
       name: 'alt',
       label: 'Korte beschrijving',

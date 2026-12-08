@@ -2,6 +2,7 @@ import { CollectionConfig, RelationshipField } from 'payload'
 import { CEFRLevels } from './CEFRLevels'
 import { hiddenTitle, localize, localizedTitle } from './field'
 import { beforeChangeSlug } from './formatSlug'
+import { textId } from './textId'
 
 export const taxonomy: Omit<RelationshipField, 'name' | 'relationTo'> = {
   type: 'relationship',
@@ -27,6 +28,7 @@ export const CourseMaterials: CollectionConfig = {
     read: ({ req }) => (req.user ? true : { status: { equals: 'active' } }),
   },
   fields: [
+    textId,
     hiddenTitle,
     localizedTitle,
     localize({

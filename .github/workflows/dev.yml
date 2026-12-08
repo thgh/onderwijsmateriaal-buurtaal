@@ -1,31 +1,65 @@
-name: Deploy dev
+name: Deploy (dev branch)
 on:
   workflow_dispatch:
   push:
     branches:
       - dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-dev-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
-    name: Deploy dev
+    name: Deploy production
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: package.json
-          cache: pnpm
-      - run: pnpm install
-      - run: pnpm build
+
+      - name: Build on Hivepanel
         env:
-          NEXT_TELEMETRY_DISABLED: 1
-      - run: git config --global user.email "github@thomasg.be" && git config --global user.name "Github"
-      - name: Caprover Deploy
-        run: rm -r .next/cache && git add -f .next public && git commit -m "build" && npx caprover deploy
-        env:
-          CAPROVER_URL: https://captain.hive.thomasg.be
-          CAPROVER_APP_TOKEN: ${{ secrets.CAPROVER_APP_TOKEN_DEV }}
-          CAPROVER_BRANCH: dev
-          CAPROVER_APP: onderwijsmateriaal-buurtaal-dev
+          QA_SSH_KEY: ${{ secrets.QA_SSH_KEY }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$QA_SSH_KEY" > ~/.ssh/qa
+          chmod 600 ~/.ssh/qa
+          printf '%s\n' '157.90.232.249 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILCGt5DmHcI38IFFBBFGZz2+SFt55Er0IAbkR5khfVA+' > ~/.ssh/known_hosts
+          ssh_qa() {
+            ssh -i ~/.ssh/qa -o IdentitiesOnly=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" root@157.90.232.249 "$@"
+          }
+          tar -czf - \
+            --exclude .git \
+            --exclude .github \
+            --exclude .next \
+            --exclude node_modules \
+            --exclude .pnpm-store \
+            --exclude uploads \
+            --exclude media \
+            --exclude .migration-temp \
+            --exclude .env \
+            --exclude test.env \
+            --exclude tsconfig.tsbuildinfo \
+            . | ssh_qa "cat > /tmp/taal-src.tgz"
+          scp -i ~/.ssh/qa -o IdentitiesOnly=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            scripts/hive-roll.sh root@157.90.232.249:/tmp/taal-hive-roll.sh
+          ssh_qa "SHA='$SHA' bash /tmp/taal-hive-roll.sh"
+
+      - name: Check production
+        run: |
+          set -euo pipefail
+          ok=0
+          for _ in $(seq 1 30); do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://buurtaal.thomasg.be/ || true)
+            if [ "$code" = "200" ] || [ "$code" = "301" ] || [ "$code" = "302" ] || [ "$code" = "307" ] || [ "$code" = "308" ]; then
+              ok=1
+              break
+            fi
+            sleep 5
+          done
+          test "$ok" = "1"

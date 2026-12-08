@@ -19,19 +19,19 @@
     "test:int": "NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "^3.80",
-    "@payloadcms/email-nodemailer": "^3.80",
-    "@payloadcms/next": "^3.80",
-    "@payloadcms/payload-cloud": "^3.80",
-    "@payloadcms/richtext-lexical": "^3.80",
-    "@payloadcms/ui": "^3.80",
+    "@payloadcms/db-postgres": "^3.94.2",
+    "@payloadcms/email-nodemailer": "^3.94.2",
+    "@payloadcms/next": "^3.94.2",
+    "@payloadcms/payload-cloud": "^3.94.2",
+    "@payloadcms/richtext-lexical": "^3.94.2",
+    "@payloadcms/ui": "^3.94.2",
     "dotenv": "16.4.7",
     "graphql": "^16.8.1",
-    "next": "16.2.1",
+    "next": "16.5.0",
     "nodemailer": "^7.0.12",
-    "payload": "^3.80",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "payload": "^3.94.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "sharp": "0.34.2",
     "swr": "^2.4",
     "xlsx": "^0.18.5"
@@ -40,7 +40,7 @@
     "@tailwindcss/postcss": "^4.2",
     "@types/node": "^24",
     "@types/nodemailer": "^7.0.11",
-    "@types/react": "19.2.14",
+    "@types/react": "19.3.3",
     "postcss": "^8.5.6",
     "prettier": "^3.8",
     "prettier-plugin-organize-imports": "^4.3",
@@ -60,7 +60,7 @@
       "unrs-resolver"
     ],
     "overrides": {
-      "@types/react": "19.2.14"
+      "@types/react": "19.3.3"
     }
   },
   "packageManager": "pnpm@10.24.0+sha512.01ff8ae71b4419903b65c60fb2dc9d34cf8bb6e06d03bde112ef38f7a34d6904c424ba66bea5cdcf12890230bf39f9580473140ed9c946fef328b6e5238a345a"
